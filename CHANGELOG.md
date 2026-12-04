@@ -2,6 +2,51 @@
 
 <!-- version list -->
 
+## v1.2.2 (2026-12-04)
+
+### Bug Fixes
+
+- **ci**: Consolidate CodeQL analysis
+  ([#33](https://github.com/ig596/network_reputation_checks/pull/33),
+  [`cd17421`](https://github.com/ig596/network_reputation_checks/commit/cd1742138b65e7327fc696f38fd0f9dd4702b43e))
+
+- **ci**: Make CodeQL summary shell-safe
+  ([#33](https://github.com/ig596/network_reputation_checks/pull/33),
+  [`cd17421`](https://github.com/ig596/network_reputation_checks/commit/cd1742138b65e7327fc696f38fd0f9dd4702b43e))
+
+- **ci**: Scope SARIF permission to OpenGrep
+  ([#33](https://github.com/ig596/network_reputation_checks/pull/33),
+  [`cd17421`](https://github.com/ig596/network_reputation_checks/commit/cd1742138b65e7327fc696f38fd0f9dd4702b43e))
+
+- **security**: Remediate CodeQL findings
+  ([#33](https://github.com/ig596/network_reputation_checks/pull/33),
+  [`cd17421`](https://github.com/ig596/network_reputation_checks/commit/cd1742138b65e7327fc696f38fd0f9dd4702b43e))
+
+### Chores
+
+- **ci**: Update pinned action releases
+  ([#33](https://github.com/ig596/network_reputation_checks/pull/33),
+  [`cd17421`](https://github.com/ig596/network_reputation_checks/commit/cd1742138b65e7327fc696f38fd0f9dd4702b43e))
+
+- **deps**: Bump https://github.com/commitizen-tools/commitizen
+  ([#32](https://github.com/ig596/network_reputation_checks/pull/32),
+  [`e0f6bc7`](https://github.com/ig596/network_reputation_checks/commit/e0f6bc7d12402eb2bd2b96e2d3d6a02d65753dc9))
+
+- **security**: Upgrade Betterleaks to v1.10.1
+  ([#33](https://github.com/ig596/network_reputation_checks/pull/33),
+  [`cd17421`](https://github.com/ig596/network_reputation_checks/commit/cd1742138b65e7327fc696f38fd0f9dd4702b43e))
+
+### Continuous Integration
+
+- **security**: Publish OpenGrep SARIF findings
+  ([#33](https://github.com/ig596/network_reputation_checks/pull/33),
+  [`cd17421`](https://github.com/ig596/network_reputation_checks/commit/cd1742138b65e7327fc696f38fd0f9dd4702b43e))
+
+- **security**: Restore CodeQL analysis configurations
+  ([#33](https://github.com/ig596/network_reputation_checks/pull/33),
+  [`cd17421`](https://github.com/ig596/network_reputation_checks/commit/cd1742138b65e7327fc696f38fd0f9dd4702b43e))
+
+
 ## v1.2.1 (2026-11-26)
 
 ### Bug Fixes
