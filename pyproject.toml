@@ -1,6 +1,6 @@
 [project]
 name = "network-reputation-check"
-version = "1.2.0"
+version = "1.2.1"
 description = "Perform IP and domain threat intelligence lookups using services like VirusTotal and URLScan. Each source runs as an isolated check, enabling flexible, actionable insight into suspicious indicators during your CI workflows."
 authors = [
     {name = "Isaiah Genis",email = "isaiah@isaiahgenis.site"}
@@ -43,10 +43,10 @@ testpaths = ["tests"]
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.0.3"
-ruff = "^0.17.5"
+ruff = "^0.17.6"
 pre-commit = "^4.2.0"
 pytest-cov = "^7.1.0"
-commitizen = "^4.19.3"
+commitizen = "^4.20.1"
 genbadge = { extras = ["coverage"], version = "^1.1.3" }
 
 [tool.commitizen]
