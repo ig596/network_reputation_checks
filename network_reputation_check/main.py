@@ -87,7 +87,6 @@ def cli(target: str, source: str, api_key: str | None, output_file: Path | None)
     result: dict[str, Any] = check.run(target, api_key=api_key or "")
 
     if "error" in result:
-        logger.error(f"Error encountered: {result['error']}")
         click.echo(f"Error: {result['error']}", err=True)
         sys.exit(1)
 
