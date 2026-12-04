@@ -1,19 +1,15 @@
-name: CodeQL
+name: CodeQL Python
 
 on:
   push:
     branches: [main]
     paths:
-      - '.github/**'
-      - 'action.yml'
       - '**/*.py'
       - 'pyproject.toml'
       - 'poetry.lock'
   pull_request:
     branches: [main]
     paths:
-      - '.github/**'
-      - 'action.yml'
       - '**/*.py'
       - 'pyproject.toml'
       - 'poetry.lock'
@@ -25,17 +21,13 @@ permissions:
 
 jobs:
   analyze:
-    name: Analyze (${{ matrix.language }})
+    name: Analyze (python)
     runs-on: ubuntu-latest
     permissions:
       actions: read
       contents: read
       packages: read
       security-events: write
-    strategy:
-      fail-fast: false
-      matrix:
-        language: [actions, python]
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -43,21 +35,20 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3
         with:
-          languages: ${{ matrix.language }}
+          languages: python
           queries: security-extended
 
       - name: Analyze with CodeQL
         uses: github/codeql-action/analyze@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3
         with:
-          category: /language:${{ matrix.language }}
+          category: /language:python
 
       - name: Summarize CodeQL analysis
         if: always()
         run: |
           {
-            echo "## CodeQL analysis"
+            echo "## CodeQL Python analysis"
             echo
-            echo "- Language: ${{ matrix.language }}"
+            echo "- Language: python"
             echo "- Job result: ${{ job.status }}"
-            echo "- Results uploaded to GitHub code scanning."
           } >> "$GITHUB_STEP_SUMMARY"
