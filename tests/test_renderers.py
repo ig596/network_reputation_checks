@@ -52,7 +52,7 @@ def test_render_markdown_urlscan_includes_table() -> None:
     result = {
         "results": [
             {
-                "task": {"time": "2026-04-25T00:00:00.000Z", "url": "https://example.com"},
+                "task": {"time": "2026-04-25T00:00:00.000Z", "url": "example.test"},
                 "page": {"ip": "1.1.1.1", "status": "200"},
             },
         ],
@@ -60,7 +60,7 @@ def test_render_markdown_urlscan_includes_table() -> None:
 
     output = render_markdown(result, "urlscan")
     assert "| Scan Time | URL | Resolved IP | HTTP Status |" in output
-    assert "https://example.com" in output
+    assert "example.test" in output
 
 
 def test_render_terminal_urlscan_includes_header() -> None:
