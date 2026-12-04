@@ -48,7 +48,7 @@ jobs:
           {
             echo "## CodeQL analysis"
             echo
-            echo "- Language: `${{ matrix.language }}`"
-            echo "- Job result: `${{ job.status }}`"
+            echo "- Language: ${{ matrix.language }}"
+            echo "- Job result: ${{ job.status }}"
             echo "- Results uploaded to GitHub code scanning."
           } >> "$GITHUB_STEP_SUMMARY"
