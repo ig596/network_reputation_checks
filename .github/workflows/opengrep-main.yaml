@@ -1,0 +1,69 @@
+name: OpenGrep Main Scan
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: opengrep-main-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  opengrep:
+    name: OpenGrep main branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    env:
+      OPENGREP_VERSION: 2.0.0
+      OPENGREP_SHA256: 37e93f4da5fd04a18c5c1febbdd12f7e98dfccd4d0c9cf2593bcb25eeb462da0
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install OpenGrep
+        run: |
+          binary="${RUNNER_TEMP}/opengrep"
+          curl --fail --location --show-error --silent \
+            "https://github.com/opengrep/opengrep/releases/download/v${OPENGREP_VERSION}/opengrep_linux_x86" \
+            --output "${binary}"
+          echo "${OPENGREP_SHA256}  ${binary}" | sha256sum --check --strict
+          chmod +x "${binary}"
+          echo "${RUNNER_TEMP}" >> "${GITHUB_PATH}"
+
+      - name: Scan main branch
+        id: opengrep-scan
+        continue-on-error: true
+        run: |
+          opengrep scan \
+            --config p/security-audit \
+            --error \
+            --sarif-output opengrep.sarif \
+            .
+
+      - name: Upload OpenGrep SARIF
+        if: always() && hashFiles('opengrep.sarif') != ''
+        uses: github/codeql-action/upload-sarif@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3
+        with:
+          category: .github/workflows/security.yaml:opengrep
+          sarif_file: opengrep.sarif
+
+      - name: Enforce OpenGrep result
+        if: steps.opengrep-scan.outcome == 'failure'
+        run: |
+          echo "::error::OpenGrep found a blocking result or could not complete the scan."
+          exit 1
+
+      - name: Summarize OpenGrep scan
+        if: always()
+        run: |
+          {
+            echo "## OpenGrep main-branch scan"
+            echo
+            echo "- Scan result: ${{ steps.opengrep-scan.outcome }}"
+            echo "- SARIF uploaded under the pull-request OpenGrep category when available."
+          } >> "$GITHUB_STEP_SUMMARY"
