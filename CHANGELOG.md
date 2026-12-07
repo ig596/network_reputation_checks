@@ -2,6 +2,32 @@
 
 <!-- version list -->
 
+## v1.2.3 (2026-12-07)
+
+### Bug Fixes
+
+- **security**: Align CodeQL categories by language
+  ([#34](https://github.com/ig596/network_reputation_checks/pull/34),
+  [`89db636`](https://github.com/ig596/network_reputation_checks/commit/89db636705d5588d03d04752e1680408ce1ffb7b))
+
+- **security**: Publish OpenGrep findings on main
+  ([#34](https://github.com/ig596/network_reputation_checks/pull/34),
+  [`89db636`](https://github.com/ig596/network_reputation_checks/commit/89db636705d5588d03d04752e1680408ce1ffb7b))
+
+- **security**: Scan main with OpenGrep
+  ([#34](https://github.com/ig596/network_reputation_checks/pull/34),
+  [`89db636`](https://github.com/ig596/network_reputation_checks/commit/89db636705d5588d03d04752e1680408ce1ffb7b))
+
+- **security**: Split CodeQL workflows by language
+  ([#34](https://github.com/ig596/network_reputation_checks/pull/34),
+  [`89db636`](https://github.com/ig596/network_reputation_checks/commit/89db636705d5588d03d04752e1680408ce1ffb7b))
+
+### Chores
+
+- **deps**: Bump python ([#31](https://github.com/ig596/network_reputation_checks/pull/31),
+  [`ba83ea6`](https://github.com/ig596/network_reputation_checks/commit/ba83ea65b9a2f2e23bc7bfd08ce680d1cbc67af6))
+
+
 ## v1.2.2 (2026-12-04)
 
 ### Bug Fixes
