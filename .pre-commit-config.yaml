@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.7
+    rev: v0.17.8
     hooks:
       - id: ruff-check
         args: ["--fix"]
@@ -34,14 +34,14 @@ repos:
 
 
   - repo: https://github.com/google/osv-scanner/
-    rev: v2.7.1
+    rev: v2.8.0
     hooks:
       - id: osv-scanner
         stages: [pre-push]
 
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.20.1
+    rev: v4.20.2
     hooks:
       - id: commitizen
       - id: commitizen-branch
