@@ -34,14 +34,14 @@ repos:
 
 
   - repo: https://github.com/google/osv-scanner/
-    rev: v2.8.0
+    rev: v2.8.1
     hooks:
       - id: osv-scanner
         stages: [pre-push]
 
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.20.2
+    rev: v4.21.1
     hooks:
       - id: commitizen
       - id: commitizen-branch
